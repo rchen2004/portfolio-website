@@ -31,3 +31,33 @@
 1. `plan.md` §7 "Definition of Done" still says "The site is live on a custom domain." The 2026-10-20 decision (no domain for launch) supersedes it. The coordinator may want to update that line in `plan.md`.
 
 Skills used: none fit (README writing only; no deploy was run).
+
+---
+
+## Follow-up 2026-12-16: Next.js security patch
+
+### What I did
+
+- `npm run build` reported `SecurityFatalError` / "affected by a known security vulnerability" for `next@16.4.1`.
+- `npm audit` lists `next` 16.0.0 - 16.4.4 as affected (moderate) by GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385, GHSA-rhh4-g77r-r9qj and GHSA-vvgp-ww4w-46vf.
+- Pinned `next` to 16.4.5, the lowest patched 16.x release, following the manual path in the bundled `01-app/01-getting-started/18-upgrading.md`.
+
+### Decisions
+
+- React stays at 19.3.0: the `next@16.4.5` peer range is `^19.0.0`.
+- `eslint-config-next` stays at 16.4.1: nothing in 16.4.5 requires a change, and it is not in the advisory.
+- Did not run `next upgrade --agent=security`: the build output suggests it, but the manual patch bump already removes the advisory.
+
+### Files changed
+
+- `package.json`, `package-lock.json`, this note.
+
+### Checks
+
+- `check:data`, `lint`, `typecheck`, `format:check`, `build`: all pass. The build shows no vulnerability warning, and `npm audit` no longer lists `next`.
+
+### Open questions
+
+1. `npm audit` still lists unrelated dev-dependency advisories (cross-spawn critical, Windows only; minimatch and semver via typescript-eslint). They are out of scope here; `npm audit fix` covers them without `--force`.
+
+Skills used: none fit (dependency bump only).

@@ -114,8 +114,8 @@
       "title": "Senior Developer",
       "logo": "/neuscout_logo.jpg",
       "startDate": "2025-09",
-      "endDate": null,
-      "dateLabel": "Sep 2025 - Present",
+      "endDate": "2026-12",
+      "dateLabel": "Sep 2025 - Dec 2026",
       "links": [
         {
           "label": "NUMAC",
@@ -131,9 +131,9 @@
         }
       ],
       "highlights": [
-        "Co-led a 3-dev team building a React/Tailwind client portfolio site for NUMAC, a student marketing consultancy",
+        "Co-led a 3-dev team building a Next.js/Tailwind client portfolio site for NUMAC, a student marketing consultancy",
         "Built a React mobile app and landing page from high-fidelity designs for 3 Stones, a pre-launch real-estate startup",
-        "Redesigning the Shopify storefront for Purely Puff'd Up, a small-business client (in progress)"
+        "Developed responsive product, wholesale, and contact pages from Figma designs for Purely Puff'd Up's headless Shopify storefront, including server-side inquiry emails and admin-editable partner reviews"
       ]
     },
     {
